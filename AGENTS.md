@@ -12,7 +12,7 @@ read by humans and by every AI coding harness. `CLAUDE.md`, `.cursorrules`, and
 ## What this is
 
 A Rust command-line tool. The template ships a small but complete example
-(`mycli hello`, `mycli config`, `mycli completions`) plus the full machinery for
+(`token-counter hello`, `token-counter config`, `token-counter completions`) plus the full machinery for
 shipping it: CI, cross-platform release builds, and installers.
 
 When creating a new project from this template, run
@@ -138,9 +138,7 @@ Releases are handled by `dist` (cargo-dist). The flow:
 2. Commit, tag, then push the branch and exact release tag:
    `git push origin main && git push origin v0.1.1`.
 3. `release.yml` builds all platforms, generates installers + checksums, and
-   publishes a GitHub Release. The Homebrew formula is generated as a release
-   artifact; copying it into your tap is a manual step by default (see
-   `tap/README.md`).
+   publishes a GitHub Release.
 
 Do **not** hand-edit `.github/workflows/release.yml` — it's generated. Change
 release behavior in `dist-workspace.toml`, then run `dist init` /

@@ -1,12 +1,12 @@
-<a href="https://github.com/christopher-kapic/rust-cli-template">
+<a href="https://github.com/FlyCockpit/token-counter">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="https://shieldcn.dev/header/dots.svg?title=Rust+CLI+Template&subtitle=Production-minded+Rust+CLI+starter&logo=rust&logoColor=brand&size=wide&theme=orange&mode=light&align=left">
     <img src="https://shieldcn.dev/header/dots.svg?title=Rust+CLI+Template&subtitle=Production-minded+Rust+CLI+starter&logo=rust&logoColor=brand&size=wide&theme=orange&mode=dark&align=left" alt="Rust CLI Template">
   </picture>
 </a>
 
-[![GitHub stars](https://shieldcn.dev/github/stars/christopher-kapic/rust-cli-template.svg?variant=branded&mode=light&size=sm)](https://github.com/christopher-kapic/rust-cli-template/stargazers)
-[![GitHub forks](https://shieldcn.dev/github/forks/christopher-kapic/rust-cli-template.svg?variant=branded&mode=light&size=sm)](https://github.com/christopher-kapic/rust-cli-template/forks)
+[![GitHub stars](https://shieldcn.dev/github/stars/FlyCockpit/token-counter.svg?variant=branded&mode=light&size=sm)](https://github.com/FlyCockpit/token-counter/stargazers)
+[![GitHub forks](https://shieldcn.dev/github/forks/FlyCockpit/token-counter.svg?variant=branded&mode=light&size=sm)](https://github.com/FlyCockpit/token-counter/forks)
 [![Rust 1.85+](https://shieldcn.dev/badge/rust-1.85+-ef7d00.svg?variant=branded&mode=light&size=sm&logo=rust)](Cargo.toml)
 [![License](https://shieldcn.dev/badge/license-MIT_Apache-22c55e.svg?variant=branded&mode=light&size=sm)](#license)
 [![X](https://shieldcn.dev/x/follow/kapicode.svg?variant=branded&mode=light&size=sm)](https://x.com/kapicode)
@@ -43,8 +43,8 @@ cargo test --workspace --doc --locked
 cargo xtask sync-docs --check
 ```
 
-The template intentionally ships as `mycli`. After `cargo xtask init`, that name
-and the `OWNER` placeholder are replaced across the text files that should move
+The template intentionally ships as `token-counter`. After `cargo xtask init`, that name
+and the `FlyCockpit` placeholder are replaced across the text files that should move
 with your new project.
 
 ## What You Get
@@ -56,8 +56,8 @@ with your new project.
 - Focused black-box CLI tests plus room for unit tests next to pure logic.
 - CI for fmt, clippy, tests, docs drift, dependency policy, typos, MSRV, and
   lightweight repository policy checks.
-- Cross-platform releases through `dist`, including shell, PowerShell, and
-  Homebrew installer artifacts.
+- Cross-platform releases through `dist`, including shell and PowerShell
+  installer artifacts.
 - One canonical `AGENTS.md` for humans and AI coding agents, with generated
   mirrors checked for drift.
 
@@ -67,18 +67,18 @@ The default commands are deliberately simple, but complete enough to demonstrate
 the project conventions:
 
 ```sh
-mycli hello                 # Hello, world!
-mycli hello Ada             # Hello, Ada!
-mycli hello Ada --json      # {"name":"Ada","message":"Hello, Ada!"}
-mycli config path           # where the config file lives
-mycli config --json show    # {"greeting_name":"world"}
-mycli config init           # write a default config
-mycli completions zsh       # shell completions
+token-counter hello                 # Hello, world!
+token-counter hello Ada             # Hello, Ada!
+token-counter hello Ada --json      # {"name":"Ada","message":"Hello, Ada!"}
+token-counter config path           # where the config file lives
+token-counter config --json show    # {"greeting_name":"world"}
+token-counter config init           # write a default config
+token-counter completions zsh       # shell completions
 ```
 
-Configuration is stored in a TOML file. `mycli config path` prints the resolved
+Configuration is stored in a TOML file. `token-counter config path` prints the resolved
 path for the current platform. Logs go to stderr; pass `-v`/`-vv` for more,
-`--quiet` for less, or set `MYCLI_LOG`.
+`--quiet` for less, or set `TOKEN_COUNTER_LOG`.
 
 ### Exit Codes
 
@@ -97,25 +97,19 @@ first public GitHub release.
 **Shell:**
 
 ```sh
-curl --proto '=https' --tlsv1.2 -LsSf https://github.com/OWNER/mycli/releases/latest/download/mycli-installer.sh | sh
+curl --proto '=https' --tlsv1.2 -LsSf https://github.com/FlyCockpit/token-counter/releases/latest/download/token-counter-installer.sh | sh
 ```
 
 **PowerShell:**
 
 ```powershell
-irm https://github.com/OWNER/mycli/releases/latest/download/mycli-installer.ps1 | iex
-```
-
-**Homebrew:**
-
-```sh
-brew install OWNER/tap/mycli
+irm https://github.com/FlyCockpit/token-counter/releases/latest/download/token-counter-installer.ps1 | iex
 ```
 
 **From source:**
 
 ```sh
-cargo install --git https://github.com/OWNER/mycli
+cargo install --git https://github.com/FlyCockpit/token-counter
 ```
 
 ## Development
@@ -167,7 +161,6 @@ src/
 tests/cli.rs     black-box CLI tests
 xtask/           project automation: init, sync-docs
 docs/            optional capability and release guides
-tap/             notes for publishing a Homebrew tap
 ```
 
 ## Template Maintenance

@@ -1,4 +1,4 @@
-//! Shared implementation for the `mycli` binary.
+//! Shared implementation for the `token-counter` binary.
 //!
 //! The binary entry point stays thin, while command definitions, config, exit
 //! codes, logging, paths, and output helpers live here so they can be tested and

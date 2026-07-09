@@ -2,9 +2,7 @@
 
 Releases are automated by [`dist`](https://opensource.axo.dev/cargo-dist/)
 (cargo-dist). You bump a version and push a tag; CI builds every platform,
-generates installers + checksums, and publishes a GitHub Release. Updating your
-Homebrew tap is a manual copy step by default (and can be automated — see
-`tap/README.md`).
+generates installers + checksums, and publishes a GitHub Release.
 
 ## What gets built
 
@@ -18,9 +16,8 @@ From `dist-workspace.toml`:
 | macOS Apple Silicon | `aarch64-apple-darwin` |
 | Windows x64 | `x86_64-pc-windows-msvc` |
 
-Installers generated: **shell** (`curl … | sh`), **PowerShell** (`irm … | iex`),
-and a **Homebrew formula** (`mycli.rb`), attached to the release as an artifact.
-You copy that formula into your tap repo to publish it — see `tap/README.md`.
+Installers generated: **shell** (`curl … | sh`) and **PowerShell**
+(`irm … | iex`), attached to the release as artifacts.
 
 ## Cutting a release
 
@@ -39,14 +36,9 @@ repo's Actions tab; when it's green, the GitHub Release has all the artifacts.
 
 ## One-time setup
 
-1. **Repo must be public** for `curl | sh` and `brew install` to work without
-   auth tokens.
-2. **GitHub CLI:** install `gh` and run `gh auth login`; the default Homebrew
-   publishing flow uses it to download the generated formula.
-3. **Homebrew tap:** create the tap repo — see `tap/README.md`. No token is
-   needed for the default manual publish flow; one is only required if you opt
-   into automatic publishing.
-4. **Optional local cargo-dist:** CI installs `cargo-dist` for releases, so
+1. **Repo must be public** for `curl | sh` installers to work without auth
+   tokens.
+2. **Optional local cargo-dist:** CI installs `cargo-dist` for releases, so
    normal release cutting does not require it locally. Install it only when you
    want to validate or regenerate release config from your machine:
 
@@ -54,13 +46,6 @@ repo's Actions tab; when it's green, the GitHub Release has all the artifacts.
    cargo install cargo-dist
    dist plan
    ```
-
-### Publishing the Homebrew formula
-
-By default the formula is generated as a release artifact and you copy it into
-your tap repo yourself — a few seconds, no extra secrets, and the tap commit is
-plainly yours. The steps (and how to automate it instead) are in
-`tap/README.md`.
 
 ## Changing release behavior
 

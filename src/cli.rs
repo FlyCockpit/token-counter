@@ -10,9 +10,9 @@ use clap::{Parser, Subcommand, ValueEnum};
 /// Top-level CLI. The `about` text is shown in `--help`.
 #[derive(Debug, Parser)]
 #[command(
-    name = "mycli",
+    name = "token-counter",
     version,
-    about = "A fast, friendly command-line tool.",
+    about = "Proxy OpenAI-compatible APIs and compare token usage across models and harnesses.",
     // Let every subcommand report the same package version.
     propagate_version = true
 )]
@@ -23,7 +23,7 @@ pub struct Cli {
     pub log_format: LogFormat,
 
     /// Increase log verbosity (-v = debug, -vv = trace). Overridden by the
-    /// `MYCLI_LOG` / `RUST_LOG` env var if set.
+    /// `TOKEN_COUNTER_LOG` / `RUST_LOG` env var if set.
     #[arg(short, long, action = clap::ArgAction::Count, global = true)]
     pub verbose: u8,
 

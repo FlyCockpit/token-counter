@@ -1,7 +1,7 @@
 //! Logging setup (tracing).
 //!
 //! Filtering precedence (highest first):
-//!   1. `MYCLI_LOG` env var (e.g. `MYCLI_LOG=mycli=debug,warn`)
+//!   1. `TOKEN_COUNTER_LOG` env var (e.g. `TOKEN_COUNTER_LOG=token-counter=debug,warn`)
 //!   2. `RUST_LOG` env var
 //!   3. `-v` / `-vv` / `--quiet` flags
 //!
@@ -18,7 +18,7 @@ use crate::cli::LogFormat;
 /// Initialize the global tracing subscriber. Call exactly once, early in
 /// `main`. Safe to call before argument validation.
 pub fn init(format: LogFormat, verbose: u8, quiet: bool) {
-    let filter = env_filter("MYCLI_LOG")
+    let filter = env_filter("TOKEN_COUNTER_LOG")
         .or_else(|| env_filter("RUST_LOG"))
         .unwrap_or_else(|| EnvFilter::new(default_directive(verbose, quiet)));
 

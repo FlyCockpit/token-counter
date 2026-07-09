@@ -1,4 +1,4 @@
-//! `mycli hello` — example command.
+//! `token-counter hello` — example command.
 //!
 //! This exists to show the shape of a command: typed args, config lookup,
 //! human vs. `--json` output, a unit test. Replace it with your real command.

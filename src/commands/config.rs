@@ -1,4 +1,4 @@
-//! `mycli config` — inspect configuration and resolved paths.
+//! `token-counter config` — inspect configuration and resolved paths.
 //!
 //! Subcommands:
 //!   - `config path`  print the config file path (whether or not it exists)

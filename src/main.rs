@@ -10,9 +10,9 @@
 
 use clap::Parser;
 
-use mycli::cli::{Cli, Command};
-use mycli::exit::ExitCode;
-use mycli::{commands, exit, logging, output};
+use token_counter::cli::{Cli, Command};
+use token_counter::exit::ExitCode;
+use token_counter::{commands, exit, logging, output};
 
 fn main() {
     let cli = Cli::parse();

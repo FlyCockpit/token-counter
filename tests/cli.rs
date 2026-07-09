@@ -3,7 +3,7 @@
 //! for a CLI — it exercises argument parsing, dispatch, and output formatting
 //! exactly as a user would.
 //!
-//! Tests use a throwaway config dir via `MYCLI_CONFIG_DIR` so they never touch
+//! Tests use a throwaway config dir via `TOKEN_COUNTER_CONFIG_DIR` so they never touch
 //! the developer's real config.
 
 use assert_cmd::Command;
@@ -13,11 +13,11 @@ use std::fs;
 
 /// Build a `Command` for the binary with an isolated, empty config dir.
 fn cli(config_dir: &std::path::Path) -> Command {
-    let mut cmd = Command::cargo_bin("mycli").expect("binary builds");
-    cmd.env("MYCLI_CONFIG_DIR", config_dir);
+    let mut cmd = Command::cargo_bin("token-counter").expect("binary builds");
+    cmd.env("TOKEN_COUNTER_CONFIG_DIR", config_dir);
     // Log-filter env vars from the developer's shell would override the flags
     // under test.
-    cmd.env_remove("MYCLI_LOG");
+    cmd.env_remove("TOKEN_COUNTER_LOG");
     cmd.env_remove("RUST_LOG");
     cmd
 }
@@ -127,7 +127,7 @@ fn completions_generates_shell_script() {
         .args(["completions", "bash"])
         .assert()
         .success()
-        .stdout(predicate::str::contains("_mycli"));
+        .stdout(predicate::str::contains("_token-counter"));
 }
 
 #[test]

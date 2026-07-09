@@ -1,13 +1,13 @@
 # ─────────────────────────────────────────────────────────────────────────────
 # This is the crate manifest for your CLI.
 #
-# After forking, run `cargo xtask init` to rename `mycli` and fill in the
-# placeholder metadata (OWNER, author, description). The template compiles and
+# After forking, run `cargo xtask init` to rename `token-counter` and fill in the
+# placeholder metadata (FlyCockpit, author, description). The template compiles and
 # all checks pass before you change anything, so you always start from green.
 # ─────────────────────────────────────────────────────────────────────────────
 
 [package]
-name = "mycli"
+name = "token-counter"
 version = "0.1.0"
 edition = "2024"
 publish = false
@@ -15,20 +15,19 @@ publish = false
 # job is the source of truth — if you add a dependency that needs newer, bump
 # this and the job will tell you.
 rust-version = "1.85"
-description = "A fast, friendly command-line tool."
-authors = ["Your Name <you@example.com>"]
+description = "Proxy OpenAI-compatible APIs and compare token usage across models and harnesses."
+authors = ["Christopher Kapic <christopherkapic@gmail.com>"]
 license = "MIT OR Apache-2.0"
 readme = "README.md"
-repository = "https://github.com/OWNER/mycli"
-homepage = "https://github.com/OWNER/mycli"
-documentation = "https://github.com/OWNER/mycli#readme"
+repository = "https://github.com/FlyCockpit/token-counter"
+homepage = "https://github.com/FlyCockpit/token-counter"
+documentation = "https://github.com/FlyCockpit/token-counter#readme"
 keywords = ["cli", "command-line"]
 categories = ["command-line-utilities"]
 # Files NOT shipped in the crates.io tarball (keeps `cargo publish` lean and
 # avoids leaking agent/dev scaffolding to package consumers).
 exclude = [
     ".github/",
-    "tap/",
     "AGENTS.md",
     "CLAUDE.md",
     ".cursorrules",
@@ -38,7 +37,7 @@ exclude = [
 dist = true
 
 [[bin]]
-name = "mycli"
+name = "token-counter"
 path = "src/main.rs"
 
 [dependencies]
@@ -59,7 +58,7 @@ serde_json = "1"
 # Temporary files for atomic config writes.
 tempfile = "3"
 toml = "1"
-# Structured logging. `--log-format`, `RUST_LOG`/`MYCLI_LOG` filtering.
+# Structured logging. `--log-format`, `RUST_LOG`/`TOKEN_COUNTER_LOG` filtering.
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "json"] }
 

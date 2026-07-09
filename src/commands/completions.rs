@@ -1,9 +1,9 @@
-//! `mycli completions <shell>` — print a shell completion script to stdout.
+//! `token-counter completions <shell>` — print a shell completion script to stdout.
 //!
 //! Usage examples:
-//!   mycli completions bash > /etc/bash_completion.d/mycli
-//!   mycli completions zsh  > ~/.zfunc/_mycli
-//!   mycli completions fish > ~/.config/fish/completions/mycli.fish
+//!   token-counter completions bash > /etc/bash_completion.d/token-counter
+//!   token-counter completions zsh  > ~/.zfunc/_token-counter
+//!   token-counter completions fish > ~/.config/fish/completions/token-counter.fish
 //!
 //! Generating from the live clap definition means completions never go stale.
 

@@ -23,7 +23,7 @@ cross-compilation Just Works.
        let dir = crate::paths::data_dir()?;
        std::fs::create_dir_all(&dir)
            .with_context(|| format!("creating data dir `{}`", dir.display()))?;
-       Ok(dir.join("mycli.db"))
+       Ok(dir.join("token-counter.db"))
    }
    ```
 

@@ -10,7 +10,8 @@ extend-exclude = [
 ]
 
 [default.extend-words]
+token-counter = "token-counter"
 # Words/acronyms the checker shouldn't "correct". Map a word to itself.
 ratatui = "ratatui"
 # Add your own as needed, e.g.:
-# mycli = "mycli"
+# token-counter = "token-counter"

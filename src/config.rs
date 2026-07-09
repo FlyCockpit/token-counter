@@ -19,7 +19,7 @@ use tempfile::NamedTempFile;
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Config {
-    /// Example setting: the default name used by `mycli hello` when none is
+    /// Example setting: the default name used by `token-counter hello` when none is
     /// given. Replace with real settings for your tool.
     pub greeting_name: String,
 }

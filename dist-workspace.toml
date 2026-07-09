@@ -8,7 +8,7 @@ cargo-dist-version = "0.32.0"
 # CI backends to support
 ci = "github"
 # The installers to generate for each app
-installers = ["shell", "powershell", "homebrew"]
+installers = ["shell", "powershell"]
 # Target platforms to build apps for (Rust target-triple syntax)
 targets = ["aarch64-apple-darwin", "aarch64-unknown-linux-gnu", "x86_64-apple-darwin", "x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc"]
 # Path that installers should place binaries in
@@ -17,14 +17,7 @@ install-path = "CARGO_HOME"
 hosting = "github"
 # Whether to install an updater program
 install-updater = false
-# The GitHub repo that hosts your Homebrew tap. `cargo xtask init` rewrites
-# OWNER. The formula is *generated* as a release artifact but is NOT pushed here
-# automatically — publishing is a manual step by default (see tap/README.md).
-tap = "OWNER/homebrew-tap"
-# Publishing jobs that run on release. Empty by default: the Homebrew formula is
-# built as a release artifact, and you copy it into your tap repo yourself. To
-# auto-publish, add "homebrew" here and set up HOMEBREW_TAP_TOKEN (see
-# tap/README.md → "Automating publish").
+# Publishing jobs that run on release (empty: GitHub Release artifacts only).
 publish-jobs = []
 # On pull requests only plan (dry-run); full release builds run on tags.
 pr-run-mode = "plan"
