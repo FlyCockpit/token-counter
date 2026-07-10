@@ -45,18 +45,28 @@ path = "src/main.rs"
 # for `thiserror` only when you publish a library with a stable error API; see
 # docs/error-handling.md.
 anyhow = "1"
+async-stream = "0.3"
+# HTTP server/client and async runtime for the local OpenAI-compatible proxy.
+axum = "0.8"
+bytes = "1"
 # Argument parsing + shell completions.
 clap = { version = "4", features = ["derive", "wrap_help"] }
 clap_complete = "4"
+# Terminal UI.
+crossterm = "0.29"
 # Cross-platform config/data directories (XDG on Linux, the right spots
 # on macOS and Windows).
 dirs = "6"
+futures-util = "0.3"
+reqwest = { version = "0.12", features = ["json", "stream"] }
+ratatui = "0.29"
 # Serialization. serde_json powers `--json` output; toml powers the human-edited
 # config file.
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 # Temporary files for atomic config writes.
 tempfile = "3"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
 toml = "1"
 # Structured logging. `--log-format`, `RUST_LOG`/`TOKEN_COUNTER_LOG` filtering.
 tracing = "0.1"

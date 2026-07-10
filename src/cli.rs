@@ -32,7 +32,7 @@ pub struct Cli {
     pub quiet: bool,
 
     #[command(subcommand)]
-    pub command: Command,
+    pub command: Option<Command>,
 }
 
 /// Log output format.
@@ -55,4 +55,7 @@ pub enum Command {
 
     /// Generate shell completion scripts.
     Completions(crate::commands::completions::Args),
+
+    /// Run the saved proxy setup without opening the TUI.
+    Serve(crate::commands::serve::Args),
 }
