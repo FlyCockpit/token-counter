@@ -58,7 +58,7 @@ crossterm = "0.29"
 # on macOS and Windows).
 dirs = "6"
 futures-util = "0.3"
-reqwest = { version = "0.12", features = ["json", "stream"] }
+reqwest = { version = "0.13", features = ["json", "stream"] }
 ratatui = "0.29"
 # Serialization. serde_json powers `--json` output; toml powers the human-edited
 # config file.
