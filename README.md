@@ -1,130 +1,198 @@
 <a href="https://github.com/FlyCockpit/token-counter">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="https://shieldcn.dev/header/dots.svg?title=Rust+CLI+Template&subtitle=Production-minded+Rust+CLI+starter&logo=rust&logoColor=brand&size=wide&theme=orange&mode=light&align=left">
-    <img src="https://shieldcn.dev/header/dots.svg?title=Rust+CLI+Template&subtitle=Production-minded+Rust+CLI+starter&logo=rust&logoColor=brand&size=wide&theme=orange&mode=dark&align=left" alt="Rust CLI Template">
+    <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/header/graph.svg?title=token-counter&subtitle=Compare+token+usage+across+AI+coding+harnesses&logo=rust&theme=orange&size=wide&align=left&mode=dark">
+    <img src="https://shieldcn.dev/header/graph.svg?title=token-counter&subtitle=Compare+token+usage+across+AI+coding+harnesses&logo=rust&theme=orange&size=wide&align=left&mode=light" alt="token-counter — compare token usage across AI coding harnesses">
   </picture>
 </a>
 
-[![GitHub stars](https://shieldcn.dev/github/stars/FlyCockpit/token-counter.svg?variant=branded&mode=light&size=sm)](https://github.com/FlyCockpit/token-counter/stargazers)
-[![GitHub forks](https://shieldcn.dev/github/forks/FlyCockpit/token-counter.svg?variant=branded&mode=light&size=sm)](https://github.com/FlyCockpit/token-counter/forks)
-[![Rust 1.85+](https://shieldcn.dev/badge/rust-1.85+-ef7d00.svg?variant=branded&mode=light&size=sm&logo=rust)](Cargo.toml)
-[![License](https://shieldcn.dev/badge/license-MIT_Apache-22c55e.svg?variant=branded&mode=light&size=sm)](#license)
-[![X](https://shieldcn.dev/x/follow/kapicode.svg?variant=branded&mode=light&size=sm)](https://x.com/kapicode)
+<p align="center">
+  <a href="Cargo.toml">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/version-0.1.0-f74c00.svg?variant=secondary&theme=orange&mode=dark">
+      <img alt="version 0.1.0" src="https://shieldcn.dev/badge/version-0.1.0-f74c00.svg?variant=secondary&theme=orange&mode=light">
+    </picture>
+  </a>
+  <a href="https://www.rust-lang.org/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Rust-1.85+-f74c00.svg?variant=secondary&theme=orange&logo=rust&mode=dark">
+      <img alt="Rust 1.85 or newer" src="https://shieldcn.dev/badge/Rust-1.85+-f74c00.svg?variant=secondary&theme=orange&logo=rust&mode=light">
+    </picture>
+  </a>
+  <a href="#how-it-works">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/API-OpenAI_compatible-f74c00.svg?variant=secondary&theme=orange&logo=openai&mode=dark">
+      <img alt="OpenAI-compatible API" src="https://shieldcn.dev/badge/API-OpenAI_compatible-f74c00.svg?variant=secondary&theme=orange&logo=openai&mode=light">
+    </picture>
+  </a>
+  <a href="https://openrouter.ai/docs/quickstart">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/provider-OpenRouter-f74c00.svg?variant=secondary&theme=orange&logo=openrouter&mode=dark">
+      <img alt="OpenRouter provider" src="https://shieldcn.dev/badge/provider-OpenRouter-f74c00.svg?variant=secondary&theme=orange&logo=openrouter&mode=light">
+    </picture>
+  </a>
+  <a href="#license">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/license-MIT_Apache-f74c00.svg?variant=secondary&theme=orange&mode=dark">
+      <img alt="MIT or Apache 2.0 license" src="https://shieldcn.dev/badge/license-MIT_Apache-f74c00.svg?variant=secondary&theme=orange&mode=light">
+    </picture>
+  </a>
+</p>
 
-> A production-minded Rust CLI starter with clap, config files, completions,
-> CI guardrails, release automation, and agent-ready contributor docs.
+<p align="center">
+  <strong>One upstream model. One local endpoint. A fair view of what each coding harness costs in tokens.</strong>
+</p>
 
-This is a template repository for building and shipping polished Rust command
-line tools. It starts green, stays small, and includes the boring release and
-quality machinery you usually have to assemble by hand.
+Different AI coding tools wrap the same model in different system prompts, tool
+schemas, and conversation history. `token-counter` gives each harness its own
+model alias, forwards every request to the same OpenRouter model, and shows the
+resulting token usage side by side in a live terminal dashboard.
 
-## Start Here
+## Why token-counter?
 
-Create a new repository from this template, clone it, then initialize the
-placeholder project metadata:
+- **Compare like with like.** Route several harnesses to one upstream model so
+  the client, not the model, is the variable.
+- **See the whole token bill.** Track input, cached input, output, and cache-write
+  tokens for normal and streaming chat completions.
+- **Keep existing clients.** Point any OpenAI-compatible chat client at the local
+  `/v1` endpoint and use its assigned alias as the model ID.
+- **Tune it live.** Add or remove aliases, switch models, fetch OpenRouter's model
+  catalog, restart listeners, and save the setup from the TUI.
+- **Keep the boundary local.** The proxy only accepts loopback listen addresses,
+  and the OpenRouter credential is read from an environment variable rather than
+  stored in the config file.
 
-```sh
-cd your-new-repo
+## Quick start
 
-# Preview the rewrite without touching files.
-cargo xtask init --name zap --owner your-github-username --dry-run
-
-# Rename the crate/binary and fill in public metadata.
-cargo xtask init --name zap --owner your-github-username \
-  --author "Ada Lovelace <ada@example.com>" \
-  --description "Zaps things quickly."
-
-# Refresh generated agent docs and run the same gates as CI.
-cargo xtask sync-docs
-cargo fmt --all --check
-cargo clippy --workspace --all-targets --all-features -- -D warnings
-cargo test --workspace --all-targets --locked
-cargo test --workspace --doc --locked
-cargo xtask sync-docs --check
-```
-
-The template intentionally ships as `token-counter`. After `cargo xtask init`, that name
-and the `FlyCockpit` placeholder are replaced across the text files that should move
-with your new project.
-
-## What You Get
-
-- A small clap-based CLI with `hello`, `config`, and `completions` commands.
-- Clean stdout/stderr boundaries, JSON output support, structured logging, and
-  stable process exit codes.
-- Cross-platform config paths and TOML config load/save helpers.
-- Focused black-box CLI tests plus room for unit tests next to pure logic.
-- CI for fmt, clippy, tests, docs drift, dependency policy, typos, MSRV, and
-  lightweight repository policy checks.
-- Cross-platform releases through `dist`, including shell and PowerShell
-  installer artifacts.
-- One canonical `AGENTS.md` for humans and AI coding agents, with generated
-  mirrors checked for drift.
-
-## Included CLI
-
-The default commands are deliberately simple, but complete enough to demonstrate
-the project conventions:
-
-```sh
-token-counter hello                 # Hello, world!
-token-counter hello Ada             # Hello, Ada!
-token-counter hello Ada --json      # {"name":"Ada","message":"Hello, Ada!"}
-token-counter config path           # where the config file lives
-token-counter config --json show    # {"greeting_name":"world"}
-token-counter config init           # write a default config
-token-counter completions zsh       # shell completions
-```
-
-Configuration is stored in a TOML file. `token-counter config path` prints the resolved
-path for the current platform. Logs go to stderr; pass `-v`/`-vv` for more,
-`--quiet` for less, or set `TOKEN_COUNTER_LOG`.
-
-### Exit Codes
-
-| Code | Meaning |
-| ---- | ------- |
-| 0 | success |
-| 1 | runtime error |
-| 2 | usage error |
-| 3 | not found |
-
-## Install After Release
-
-These commands are for projects created from the template. They work after your
-first public GitHub release.
-
-**Shell:**
+You need [Rust 1.85+](https://www.rust-lang.org/tools/install) and an
+[OpenRouter API key](https://openrouter.ai/settings/keys).
 
 ```sh
-curl --proto '=https' --tlsv1.2 -LsSf https://github.com/FlyCockpit/token-counter/releases/latest/download/token-counter-installer.sh | sh
+export OPENROUTER_API_KEY="your-key"
+cargo run --release
 ```
 
-**PowerShell:**
+The bare command opens the dashboard and starts an OpenAI-compatible endpoint at
+`http://127.0.0.1:7101/v1`.
 
-```powershell
-irm https://github.com/FlyCockpit/token-counter/releases/latest/download/token-counter-installer.ps1 | iex
-```
+Configure each harness with the same base URL and a different model alias:
 
-**From source:**
+| Harness | Base URL | Model ID |
+| --- | --- | --- |
+| OpenCode | `http://127.0.0.1:7101/v1` | `opencode` |
+| Cockpit | `http://127.0.0.1:7101/v1` | `cockpit` |
+| Any other client | `http://127.0.0.1:7101/v1` | add an alias with `a` |
+
+The local endpoint does not require authentication. If a client insists on an
+API key, give it any non-empty local placeholder; `token-counter` uses
+`OPENROUTER_API_KEY` for the upstream request.
+
+Send a request directly to verify the route:
 
 ```sh
-cargo install --git https://github.com/FlyCockpit/token-counter
+curl http://127.0.0.1:7101/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "opencode",
+    "messages": [{"role": "user", "content": "Say hello in five words."}]
+  }'
+```
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["OpenCode<br/>model: opencode"] --> P
+    B["Cockpit<br/>model: cockpit"] --> P
+    C["Any harness<br/>model: your alias"] --> P
+    P["token-counter<br/>127.0.0.1:7101/v1"] --> O["OpenRouter<br/>one selected model"]
+    P -. "usage by alias" .-> T["Live TUI<br/>input · cached · output · cache write"]
+```
+
+For each request, the proxy:
+
+1. checks that the requested model is a configured alias;
+2. replaces that alias with the selected upstream model;
+3. adds the alias as `session_id` when the client did not provide one;
+4. requests usage data for streaming responses; and
+5. attributes returned usage and request status to the alias in the dashboard.
+
+The local server exposes:
+
+| Endpoint | Purpose |
+| --- | --- |
+| `GET /healthz` | readiness check |
+| `GET /v1/models` | configured aliases as model IDs |
+| `POST /v1/chat/completions` | JSON and streaming chat completions |
+
+## Dashboard controls
+
+| Key | Action |
+| --- | --- |
+| `j` / `k`, arrows | select an alias |
+| `m` | choose the upstream OpenRouter model |
+| `f` | refresh model suggestions from OpenRouter |
+| `a` / `d` | add or delete an alias |
+| `s` | save the current setup |
+| `r` | restart the proxy listener |
+| `?` | open in-app help |
+| `q`, `Ctrl-C` | quit |
+
+## Configuration
+
+Initialize a config file and print its platform-specific location:
+
+```sh
+cargo run -- config init
+cargo run -- config path
+```
+
+A minimal setup looks like this:
+
+```toml
+default_setup = "default"
+
+[openrouter]
+api_key_env = "OPENROUTER_API_KEY"
+base_url = "https://openrouter.ai/api/v1"
+
+[setups.default]
+provider = "open-router"
+model = "qwen/qwen3.6-27b"
+listen = "127.0.0.1:7101"
+
+[[setups.default.aliases]]
+name = "opencode"
+
+[[setups.default.aliases]]
+name = "cockpit"
+```
+
+You can keep multiple named setups in the same file and select one for
+headless use:
+
+```sh
+cargo run --release -- serve --setup default
+```
+
+Without `--setup`, `serve` uses `default_setup`. It prints the endpoint and model
+aliases, then runs until `Ctrl-C`.
+
+## Install from source
+
+```sh
+cargo install --path .
+token-counter
+```
+
+Shell completions are available for Bash, Elvish, Fish, PowerShell, and Zsh:
+
+```sh
+token-counter completions zsh > "${fpath[1]}/_token-counter"
 ```
 
 ## Development
 
 ```sh
-cargo build
-cargo test --workspace --all-targets --locked
-cargo clippy --workspace --all-targets --all-features -- -D warnings
-cargo fmt
-cargo run -- hello Ada
-```
-
-Before considering a change done, run the full local gate:
-
-```sh
 cargo fmt --all --check
 cargo clippy --workspace --all-targets --all-features -- -D warnings
 cargo test --workspace --all-targets --locked
@@ -132,50 +200,22 @@ cargo test --workspace --doc --locked
 cargo xtask sync-docs --check
 ```
 
-See [AGENTS.md](AGENTS.md) for repository conventions and
-[CONTRIBUTING.md](CONTRIBUTING.md) for the PR checklist.
-
-## Guides
-
-The default dependency set is intentionally small. Add capabilities only when
-you need them, following the focused guides in `docs/`:
-
-- [Adding async with tokio](docs/adding-tokio.md)
-- [Adding local storage with SQLite](docs/adding-sqlite.md)
-- [Adding a TUI with ratatui](docs/adding-ratatui.md)
-- [Error handling](docs/error-handling.md)
-- [Releasing](docs/releasing.md)
-
-## Project Layout
+The implementation is split along the runtime boundaries:
 
 ```text
-src/
-  lib.rs         shared implementation modules
-  main.rs        entry: parse -> log -> dispatch -> exit code
-  cli.rs         clap argument definitions
-  commands/      one file per subcommand
-  config.rs      TOML config load/save
-  paths.rs       cross-platform config/data dirs
-  logging.rs     tracing setup; logs go to stderr
-  exit.rs        stable exit codes
-tests/cli.rs     black-box CLI tests
-xtask/           project automation: init, sync-docs
-docs/            optional capability and release guides
+src/cli.rs          command-line shape
+src/config.rs       saved setups and validation
+src/openrouter.rs   upstream API client
+src/proxy.rs        local OpenAI-compatible server and metrics
+src/tui.rs          interactive dashboard
+src/usage.rs        provider usage normalization
+tests/cli.rs        black-box CLI behavior
 ```
 
-## Template Maintenance
-
-`AGENTS.md` is the source of truth for contributor and agent instructions.
-`CLAUDE.md`, `.cursorrules`, and `.github/copilot-instructions.md` are generated
-mirrors. Edit `AGENTS.md`, then run:
-
-```sh
-cargo xtask sync-docs
-```
-
-Do not hand-edit generated mirrors or `.github/workflows/release.yml`.
+See [AGENTS.md](AGENTS.md) for engineering conventions and
+[CONTRIBUTING.md](CONTRIBUTING.md) for the pull request checklist.
 
 ## License
 
-Licensed under either of [Apache License 2.0](LICENSE-APACHE) or
-[MIT license](LICENSE-MIT) at your option.
+Licensed under either the [Apache License 2.0](LICENSE-APACHE) or the
+[MIT license](LICENSE-MIT), at your option.
